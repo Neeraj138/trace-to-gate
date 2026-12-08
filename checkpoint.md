@@ -137,3 +137,12 @@ Running log of important decisions and context, newest last. Anyone (human or ag
   - "CI wider than margin" means CI half-width larger than the margin.
 - `04c` and `04d` are now `status: adopted`.
 - Next: step 4, outline (`05-structure-outline-tracetogate-foundations.md`).
+
+### 2026-12-09 — Run digest and good-example set (revision 3.1)
+- The user shared a post by an eval engineer about a trace-to-eval pipeline. The post names three quality needs: traces that people can read, golden sets with good traces, and judge sampling at scale.
+- **Decision (user):** add two items now; defer the others until after v1.
+- `04b` is now revision 3.1 (1980 lines, 14 diagrams, all render):
+  - **Run digest:** the normalizer writes a readable digest of each run, in a blind form and an oracle form. It is derived data with a format version. L2 and L3 read the blind form. New contract C.11.
+  - **Good-example set:** runs that a human marked `good` in the blind view, from the train split only, with a cap per source task. They go through the converter and the validator (v1 passes in at least 3 of 4 trials). They become blocking guards from dataset v1, and they are the TNR negatives for judges.
+- Deferred until after v1: LLM-drafted evaluators, stratified and active-learning sampling, and dataset upkeep (retire stale guards).
+- Next: step 4, outline. Proposed phases 0–8: foundations, capture (S5 and S1 first), pilot P1, detect and review, tests and dataset, gate (P2 and A/A), judge, drift, sharing.
