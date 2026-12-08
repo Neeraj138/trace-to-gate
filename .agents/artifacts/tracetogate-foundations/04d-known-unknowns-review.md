@@ -1,7 +1,7 @@
 ---
 date: "2026-10-20"
 type: review
-status: proposal
+status: adopted
 topic: "Design gap review of the TraceToGate system design with the known-unknowns framework"
 reviews: "04b-final-architecture-tracetogate-foundations.md (revision 2)"
 inputs:

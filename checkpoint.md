@@ -120,3 +120,20 @@ Running log of important decisions and context, newest last. Anyone (human or ag
 - Answer: drift is a change in the behavior of one agent version over time. The cause can be the model (silent provider update), the input (task mix, persona), or the environment (tool faults). Model drift is one cause of four.
 - `04b` intro sentence and section 6.4 now say this.
 - The "Agent Eval Basics" artifact (not in git) has a longer drift section.
+
+### 2026-12-09 — Design gaps adopted, system design revision 3
+- The user asked for a summary of the project and then for the open gaps. Claude grouped the 17 "design now" gaps into 6 decisions:
+  1. Production mode and no auto-promotion on outcome alone.
+  2. Grading mode for the fault wrapper and recoverable fault profiles.
+  3. Gate semantics: fix targets and guards, a comparative safety rule, the corrected MDE (13–18 points on 40 tasks), and separate DB and NL parts of the reward.
+  4. Train/test split and seed namespaces.
+  5. Contract fields: identity block, label fields, attempt ID, schema versions.
+  6. Funnel settings, implicit signals as routing-only signals, one-person roles with a blind view and test-retest, and judge calibration (no Jev).
+- **Decision (user):** "go with whatever u feel are the best options". All recommendations are adopted.
+- `04b` is now revision 3 (1838 lines, 14 diagrams, all render). The new sections are 4.7 (funnel settings) and 6.5 (splits, seeds, holdout). Section 13 lists the build-plan checks: spikes S5 and S1 first, then S2–S4, pilots P1 and P2, and A/A replicates.
+- Interpretations made during the edit:
+  - The privileged converter fallback stays, but it is outside production mode and counted separately.
+  - Before a judge is validated, AUTO_REJECT is empty and all runs go to humans, up to the daily cap.
+  - "CI wider than margin" means CI half-width larger than the margin.
+- `04c` and `04d` are now `status: adopted`.
+- Next: step 4, outline (`05-structure-outline-tracetogate-foundations.md`).

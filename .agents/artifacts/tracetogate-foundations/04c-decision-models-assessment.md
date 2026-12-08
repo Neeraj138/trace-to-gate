@@ -2,7 +2,7 @@
 type: assessment
 flow: design-discussion
 date: "2026-10-20"
-status: proposal
+status: adopted
 topic: "Decision models (such as TypeSafe Jev) and small judges: do they fit Pipeline A of TraceToGate?"
 relates_to: "04b-final-architecture-tracetogate-foundations.md"
 ---
